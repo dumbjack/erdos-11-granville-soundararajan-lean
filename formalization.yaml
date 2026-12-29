@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 11: Granville–Soundararajan Theorem on Non-Wieferich Primes'
+  description: 'Formalization of Granville and Soundararajan (1998, Theorem 1): if
+    every odd integer n > 1 is the sum of a squarefree number and a power of 2, then
+    there are infinitely many non-Wieferich primes.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11N36
+sources:
+- title: 'A Binary Additive Problem of Erdős and the Order of 2 mod p^2'
+  authors:
+  - Andrew Granville
+  - Kannan Soundararajan
+  location: 'The Ramanujan Journal 2 (1998), 283–298; DOI: 10.1023/A:1009798718358'
+  type: paper
+  relationship: formalizes
+  note: 'Theorem 1: if every odd integer n > 1 is a squarefree integer plus a power
+    of 2, then there are infinitely many non-Wieferich primes.'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/11.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/2f51450d7bfe7d2ba47bfe75ca6436bc1f14fd51/FormalConjectures/ErdosProblems/11.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos11.erdos_11.variants.granville_soundararajan
+    (with type_of% erdos_11.variants.all_odd expanded to its exact definitional type).'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/2f51450d7bfe7d2ba47bfe75ca6436bc1f14fd51/FormalConjectures/ErdosProblems/11.lean
+  relationship: adapts
+  note: Adapted Erdos11.erdos_11.variants.granville_soundararajan from upstream commit
+    2f51450d7bfe7d2ba47bfe75ca6436bc1f14fd51.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos11.erdos_11.variants.granville_soundararajan
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos11
+  statements:
+  - name: erdos_11.variants.granville_soundararajan
+    status: exact
+    note: Exact definitional match verified against FormalConjectures/ErdosProblems/11.lean
+      at commit 2f51450d7bfe7d2ba47bfe75ca6436bc1f14fd51 (expanding type_of% erdos_11.variants.all_odd).
